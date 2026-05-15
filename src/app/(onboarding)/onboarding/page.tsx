@@ -117,7 +117,7 @@ export default function OnboardingPage() {
       guardian_reports: false,
     });
 
-    router.push("/dashboard");
+    window.location.href = "/dashboard";
   };
 
   const updateSubjectHours = (idx: number, hours: number) => {

@@ -50,7 +50,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Check if authenticated user has completed onboarding
-  if (user && pathname !== "/onboarding") {
+  if (user) {
     const { data: goal } = await supabase
       .from("goals")
       .select("id")
@@ -58,9 +58,15 @@ export async function updateSession(request: NextRequest) {
       .limit(1)
       .maybeSingle();
 
-    if (!goal) {
+    if (!goal && pathname !== "/onboarding") {
       const url = request.nextUrl.clone();
       url.pathname = "/onboarding";
+      return NextResponse.redirect(url);
+    }
+
+    if (goal && pathname === "/onboarding") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/dashboard";
       return NextResponse.redirect(url);
     }
   }
