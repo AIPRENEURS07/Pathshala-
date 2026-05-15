@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Pathshala Light Mode */
+  --background: #F0F9FF;
+  --surface: #FFFFFF;
+  --text-primary: #0C2D48;
+  --text-secondary: #4B7A9E;
+  --accent: #0369A1;
+  --accent-hover: #024E7A;
+  --border: #BAE6FD;
+  --success: #22C55E;
+  --warning: #EAB308;
+  --danger: #EF4444;
+  --highlight: #0EA5E9;
+
+  /* Subject colors */
+  --physics: #0369A1;
+  --chemistry: #0891B2;
+  --math: #0E7490;
+}
+
+.dark {
+  --background: #0F172A;
+  --surface: #1E293B;
+  --text-primary: #E0F2FE;
+  --text-secondary: #7DD3FC;
+  --accent: #38BDF8;
+  --accent-hover: #7DD3FC;
+  --border: #1E3A5F;
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --highlight: #38BDF8;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-surface: var(--surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-highlight: var(--highlight);
+  --color-physics: var(--physics);
+  --color-chemistry: var(--chemistry);
+  --color-math: var(--math);
+  --color-sidebar: #0C2D48;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-primary);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 300ms ease-out both;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
